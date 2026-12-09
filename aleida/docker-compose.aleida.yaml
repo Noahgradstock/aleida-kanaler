@@ -4,7 +4,7 @@ services:
   postiz:
     image: aleida-kanaler:lokal
     build:
-      context: ..
+      context: .   # relativt repots rot (projektmappen)
       dockerfile: Dockerfile.dev
     environment:
       MAIN_URL: ${MAIN_URL}
