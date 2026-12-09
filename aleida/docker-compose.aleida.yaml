@@ -16,7 +16,8 @@ services:
         pnpm --filter ./apps/backend run pm2 && pnpm --filter ./apps/orchestrator run pm2 && pm2 logs
     environment:
       MAIN_URL: ${MAIN_URL}
-      FRONTEND_URL: ${MAIN_URL}
+      # Headless: OAuth-callbackarna går till FRONTEND_URL/integrations/social/<kanal>, dvs. Aleidas app när den tar emot dem.
+      FRONTEND_URL: ${FRONTEND_URL:-${MAIN_URL}}
       NEXT_PUBLIC_BACKEND_URL: ${MAIN_URL}/api
       JWT_SECRET: ${JWT_SECRET}
       DATABASE_URL: postgresql://postiz-user:${POSTGRES_PASSWORD}@postiz-postgres:5432/postiz-db-local
