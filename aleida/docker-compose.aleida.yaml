@@ -1,0 +1,36 @@
+# Aleida: tillägg till docker-compose.yaml. Värdena ligger i .env i repots rot (inte i git, chmod 600).
+# docker compose -f docker-compose.yaml -f aleida/docker-compose.aleida.yaml up -d --build
+services:
+  postiz:
+    image: aleida-kanaler:lokal
+    build:
+      context: ..
+      dockerfile: Dockerfile.dev
+    environment:
+      MAIN_URL: ${MAIN_URL}
+      FRONTEND_URL: ${MAIN_URL}
+      NEXT_PUBLIC_BACKEND_URL: ${MAIN_URL}/api
+      JWT_SECRET: ${JWT_SECRET}
+      DATABASE_URL: postgresql://postiz-user:${POSTGRES_PASSWORD}@postiz-postgres:5432/postiz-db-local
+      DISABLE_REGISTRATION: ${DISABLE_REGISTRATION:-false}
+      API_LIMIT: ${API_LIMIT:-1000}
+      LINKEDIN_CLIENT_ID: ${LINKEDIN_CLIENT_ID:-}
+      LINKEDIN_CLIENT_SECRET: ${LINKEDIN_CLIENT_SECRET:-}
+      TIKTOK_CLIENT_ID: ${TIKTOK_CLIENT_ID:-}
+      TIKTOK_CLIENT_SECRET: ${TIKTOK_CLIENT_SECRET:-}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+      THREADS_APP_ID: ${THREADS_APP_ID:-}
+      THREADS_APP_SECRET: ${THREADS_APP_SECRET:-}
+  postiz-postgres:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  # Felsökningsverktygen startas bara med --profile felsok, och Temporal syns inte utanför Docker.
+  spotlight:
+    profiles: [felsok]
+  temporal-ui:
+    profiles: [felsok]
+  temporal-admin-tools:
+    profiles: [felsok]
+  temporal:
+    ports: !reset []
