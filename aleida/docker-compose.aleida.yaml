@@ -6,6 +6,14 @@ services:
     build:
       context: .   # relativt repots rot (projektmappen)
       dockerfile: Dockerfile.dev
+    # Headless (Noa 2026-12-09): bara backend (API) och orchestrator (publiceringen). Postiz eget UI startas inte;
+    # Aleidas app är gränssnittet. nginx i bilden skickar /api till backend och visar /uploads.
+    command:
+      - sh
+      - -c
+      - >-
+        nginx && (pm2 delete all || true) && pnpm run prisma-db-push &&
+        pnpm --filter ./apps/backend run pm2 && pnpm --filter ./apps/orchestrator run pm2 && pm2 logs
     environment:
       MAIN_URL: ${MAIN_URL}
       FRONTEND_URL: ${MAIN_URL}
