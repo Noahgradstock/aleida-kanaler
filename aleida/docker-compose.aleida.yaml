@@ -14,11 +14,17 @@ services:
       - >-
         nginx && (pm2 delete all || true) && pnpm run prisma-db-push &&
         pnpm --filter ./apps/backend run pm2 && pnpm --filter ./apps/orchestrator run pm2 && pm2 logs
+    # Postiz hämtar ibland sina egna bilder via den publika adressen: gå direkt till nginx-proxyn i CT 100
+    # i stället för ut och in genom routern.
+    extra_hosts:
+      - "${POSTIZ_VARD:-kanaler.95-80-28-50.sslip.io}:192.168.0.151"
     environment:
       MAIN_URL: ${MAIN_URL}
       # Headless: OAuth-callbackarna går till FRONTEND_URL/integrations/social/<kanal>, dvs. Aleidas app när den tar emot dem.
       FRONTEND_URL: ${FRONTEND_URL:-${MAIN_URL}}
       NEXT_PUBLIC_BACKEND_URL: ${MAIN_URL}/api
+      # Bilder och videor (aleida/headless.sh): Postiz egen adress, så att plattformarna kan hämta dem.
+      UPLOAD_PUBLIC_URL: ${MAIN_URL}
       JWT_SECRET: ${JWT_SECRET}
       DATABASE_URL: postgresql://postiz-user:${POSTGRES_PASSWORD}@postiz-postgres:5432/postiz-db-local
       DISABLE_REGISTRATION: ${DISABLE_REGISTRATION:-false}

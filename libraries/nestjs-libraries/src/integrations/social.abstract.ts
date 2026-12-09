@@ -330,7 +330,7 @@ export abstract class SocialAbstract {
     // fetchable URL the same way posts.service.updateMedia does.
     const url =
       path?.indexOf('http') === -1
-        ? `${process.env.FRONTEND_URL}/${path}`
+        ? `${(process.env.UPLOAD_PUBLIC_URL || process.env.FRONTEND_URL)}/${path}`
         : path;
     setHeartbeatDetails(`read media ${stripQuery(url)}`);
     const { width = 0, height = 0 } = await sharp(
