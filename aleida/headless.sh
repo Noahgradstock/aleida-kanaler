@@ -8,3 +8,6 @@ for fil in libraries/nestjs-libraries/src/upload/local.storage.ts libraries/nest
   perl -pi -e 's/(?<!\|\| )process(\?)?\.env\.FRONTEND_URL(?=( \+ .\/uploads|\}\/\$\{path\}|\s*&&\s*$))/(process.env.UPLOAD_PUBLIC_URL || process.env.FRONTEND_URL)/g' "$fil"
 done
 grep -c "UPLOAD_PUBLIC_URL" libraries/nestjs-libraries/src/upload/local.storage.ts libraries/nestjs-libraries/src/integrations/social.abstract.ts
+
+# Facebook: read_insights finns inte i Aleidas Meta-app (Meta svarar "Invalid Scopes"). Begär den inte.
+perl -0pi -e "s/\n\s*'read_insights',(?=\n\s*\];)//" libraries/nestjs-libraries/src/integrations/social/facebook.provider.ts
